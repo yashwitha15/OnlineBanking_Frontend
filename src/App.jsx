@@ -1,234 +1,270 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState, useEffect, useRef, memo, useCallback } from 'react';
+import EMICalc from './EMICalc.jsx';
+import AdCarousel from './AdCarousel.jsx';
+import viteLogo from '/vite.svg';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
-
   const [showAccountsMenu, setShowAccountsMenu] = useState(false);
   const [showLoanMenu, setShowLoanMenu] = useState(false);
   const [showCardsMenu, setShowCardsMenu] = useState(false);
+  const [showDigitalMenu, setShowDigitalMenu] = useState(false);
+  const accountsRef = useRef(null);
+  const loanRef = useRef(null);
+  const cardsRef = useRef(null);
+  const digitalRef = useRef(null);
+
+  // Optimized outside click handler with useCallback
+  const handleOutsideClick = useCallback((event, ref, setter) => {
+    if (ref.current && !ref.current.contains(event.target)) {
+      setter(false);
+    }
+  }, []);
+
+  // Close Accounts menu on outside click
+  useEffect(() => {
+    if (!showAccountsMenu) return;
+    const handler = (event) => handleOutsideClick(event, accountsRef, setShowAccountsMenu);
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, [showAccountsMenu, handleOutsideClick]);
+
+  // Close Digital menu on outside click
+  useEffect(() => {
+    if (!showDigitalMenu) return;
+    const handler = (event) => handleOutsideClick(event, digitalRef, setShowDigitalMenu);
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, [showDigitalMenu, handleOutsideClick]);
+
+  // Close Loan menu on outside click
+  useEffect(() => {
+    if (!showLoanMenu) return;
+    const handler = (event) => handleOutsideClick(event, loanRef, setShowLoanMenu);
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, [showLoanMenu, handleOutsideClick]);
+
+  // Close Cards menu on outside click
+  useEffect(() => {
+    if (!showCardsMenu) return;
+    const handler = (event) => handleOutsideClick(event, cardsRef, setShowCardsMenu);
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, [showCardsMenu, handleOutsideClick]);
+
   return (
-    <div style={{ fontFamily: 'Arial, sans-serif', background: '#f5f6fa', minHeight: '100vh', minWidth: '100vw', width: '100vw', height: '100vh', boxSizing: 'border-box' }}>
+    <div className="app-container">
       {/* Header */}
-      <header style={{ background: '#fff', borderBottom: '1px solid #e3e3e3', padding: '16px 0', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
-        <div style={{ display: 'flex', alignItems: 'center', marginRight: 32 }}>
-          <img src={viteLogo} alt="Bharat Bank Logo" style={{ height: 40, marginRight: 12 }} />
-          <span style={{ fontSize: 24, fontWeight: 700, color: '#d32f2f', letterSpacing: 1 }}>Bharat Bank</span>
+      <header className="app-header">
+        <div className="logo-container">
+          <img src={viteLogo} alt="YSK Bank Logo" className="logo-img" />
+          <span className="logo-text">YSK BANK</span>
         </div>
-        <nav style={{ marginLeft: 32 }}>
-          <ul style={{ display: 'flex', gap: '12px', listStyle: 'none', margin: 0, padding: 0, justifyContent: 'center', alignItems: 'center' }}>
-            <li style={{ position: 'relative' }}>
+        <nav className="main-nav">
+          <ul className="nav-list">
+            <li className="nav-item" ref={accountsRef}>
               <button
-                style={{ background: '#1976d2', color: '#fff', fontWeight: 600, border: 'none', borderRadius: 18, padding: '6px 14px', fontSize: 15, cursor: 'pointer', minWidth: 120 }}
-                onMouseEnter={() => setShowAccountsMenu(true)}
-                onMouseLeave={() => setTimeout(() => setShowAccountsMenu(false), 300)}
-                onFocus={() => setShowAccountsMenu(true)}
+                className="nav-button"
+                onClick={() => setShowAccountsMenu(prev => !prev)}
               >
                 Accounts & Deposit
               </button>
               {showAccountsMenu && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 56,
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    background: '#e3f2fd',
-                    borderRadius: 16,
-                    boxShadow: '0 2px 16px #bdbdbd',
-                    padding: '24px 32px',
-                    minWidth: 400,
-                    maxWidth: '90vw',
-                    zIndex: 10,
-                    display: 'flex',
-                    gap: '32px',
-                    overflowX: 'auto',
-                  }}
-                  onMouseEnter={() => setShowAccountsMenu(true)}
-                  onMouseLeave={() => setShowAccountsMenu(false)}
-                >
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                    <a href="#" style={{ color: '#1976d2', fontWeight: 600, textDecoration: 'none' }}>Saving Account</a>
-                    <a href="#" style={{ color: '#1976d2', fontWeight: 600, textDecoration: 'none' }}>Current Account</a>
-                    <a href="#" style={{ color: '#1976d2', fontWeight: 600, textDecoration: 'none' }}>Term Deposit</a>
-                    <a href="#" style={{ color: '#1976d2', fontWeight: 600, textDecoration: 'none' }}>Salary Account</a>
-                    <a href="#" style={{ color: '#1976d2', fontWeight: 600, textDecoration: 'none' }}>Locker Service</a>
-                    <a href="#" style={{ color: '#1976d2', fontWeight: 600, textDecoration: 'none' }}>Positive Pay System</a>
-                    <button style={{ background: '#1976d2', color: '#fff', border: 'none', borderRadius: 24, padding: '8px 20px', fontWeight: 600, marginTop: 8, cursor: 'pointer' }}>Apply Now</button>
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                    <div style={{ background: '#fff', borderRadius: 8, padding: '12px 16px', fontWeight: 500, color: '#1976d2' }}>Sb High Networth Customers (SBHNI)</div>
-                    <div style={{ background: '#fff', borderRadius: 8, padding: '12px 16px', fontWeight: 500, color: '#1976d2' }}>Special Sb Schemes Variant - I (Sb Premium) SBPRE</div>
-                    <div style={{ background: '#fff', borderRadius: 8, padding: '12px 16px', fontWeight: 500, color: '#1976d2' }}>SBHNI Prime</div>
-                    <div style={{ background: '#fff', borderRadius: 8, padding: '12px 16px', fontWeight: 500, color: '#1976d2' }}>Union Digital Savings Account</div>
-                    <div style={{ background: '#fff', borderRadius: 8, padding: '12px 16px', fontWeight: 500, color: '#1976d2' }}>Union Muskaan (SBMUS)</div>
-                    <div style={{ background: '#fff', borderRadius: 8, padding: '12px 16px', fontWeight: 500, color: '#1976d2' }}>Savings Bank Account For Pensioners (SBPEN)</div>
-                    <a href="#" style={{ color: '#d32f2f', fontWeight: 600, textDecoration: 'none', marginTop: 8, alignSelf: 'flex-end' }}>View All Products</a>
+                <div className="dropdown-menu accounts-menu">
+                  <div className="dropdown-column">
+                    <a href="/accounts/savings" className="dropdown-button">Saving Account</a>
+                    <a href="/accounts/current" className="dropdown-button">Current Account</a>
+                    <a href="/accounts/term-deposit" className="dropdown-button">Term Deposit (FD/RD)</a>
+                    <a href="/accounts/salary" className="dropdown-button">Salary Account</a>
+                    <a href="/accounts/locker" className="dropdown-button">Locker Service</a>
+                    <a href="/accounts/positive-pay" className="dropdown-button">Positive Pay System</a>
+                    <a href="/accounts/apply" className="apply-now-button">Apply Now</a>
                   </div>
                 </div>
               )}
             </li>
-            <li style={{ position: 'relative' }}>
+            <li className="nav-item" ref={loanRef}>
               <button
-                style={{ background: '#1976d2', color: '#fff', fontWeight: 600, border: 'none', borderRadius: 18, padding: '6px 14px', fontSize: 15, cursor: 'pointer', minWidth: 120 }}
-                onMouseEnter={() => setShowLoanMenu(true)}
-                onMouseLeave={() => setTimeout(() => setShowLoanMenu(false), 300)}
-                onFocus={() => setShowLoanMenu(true)}
+                className="nav-button"
+                onClick={() => setShowLoanMenu(prev => !prev)}
               >
                 Loan
               </button>
               {showLoanMenu && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 56,
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    background: '#e3f2fd',
-                    borderRadius: 16,
-                    boxShadow: '0 2px 16px #bdbdbd',
-                    padding: '24px 32px',
-                    minWidth: 700,
-                    maxWidth: '90vw',
-                    zIndex: 10,
-                    display: 'flex',
-                    gap: '32px',
-                    overflowX: 'auto',
-                  }}
-                  onMouseEnter={() => setShowLoanMenu(true)}
-                  onMouseLeave={() => setShowLoanMenu(false)}
-                >
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 180 }}>
-                    <a href="#" style={{ color: '#1976d2', fontWeight: 600, textDecoration: 'none' }}>Retail Loan</a>
-                    <a href="#" style={{ color: '#1976d2', fontWeight: 600, textDecoration: 'none' }}>MSME Loan</a>
-                    <a href="#" style={{ color: '#1976d2', fontWeight: 600, textDecoration: 'none' }}>Agri Business</a>
-                    <a href="#" style={{ color: '#1976d2', fontWeight: 600, textDecoration: 'none' }}>Gold Loan</a>
-                    <button style={{ background: 'linear-gradient(90deg,#1976d2 60%,#d32f2f 100%)', color: '#fff', border: 'none', borderRadius: 24, padding: '8px 20px', fontWeight: 600, marginTop: 8, cursor: 'pointer' }}>Apply Now</button>
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 220 }}>
-                    <div style={{ background: '#fff', borderRadius: 8, padding: '12px 16px', fontWeight: 700, color: '#1976d2', marginBottom: 8 }}>Home Loan</div>
-                    <div style={{ color: '#333', fontWeight: 500 }}>Union Green Home</div>
-                    <div style={{ color: '#333', fontWeight: 500 }}>Union Home</div>
-                    <div style={{ color: '#333', fontWeight: 500 }}>Union Awas</div>
-                    <a href="#" style={{ color: '#d32f2f', fontWeight: 600, textDecoration: 'none', marginTop: 8 }}>More &gt;</a>
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 220 }}>
-                    <div style={{ background: '#fff', borderRadius: 8, padding: '12px 16px', fontWeight: 700, color: '#1976d2', marginBottom: 8 }}>Union Vehicle</div>
-                    <div style={{ color: '#333', fontWeight: 500 }}>Union Vehicle</div>
-                    <div style={{ color: '#333', fontWeight: 500 }}>Union Green Vehicle Loan</div>
-                    <div style={{ color: '#333', fontWeight: 500 }}>Vehicle Loan Documents required</div>
-                    <a href="#" style={{ color: '#d32f2f', fontWeight: 600, textDecoration: 'none', marginTop: 8 }}>More &gt;</a>
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 220 }}>
-                    <div style={{ background: '#fff', borderRadius: 8, padding: '12px 16px', fontWeight: 700, color: '#1976d2', marginBottom: 8 }}>Education Loan</div>
-                    <div style={{ color: '#333', fontWeight: 500 }}>UNION EDUCATION SCHEME - PRADHAN MANTRI VIDYALAXMI (PM-Vidyalaxmi) SCHEME</div>
-                    <div style={{ color: '#333', fontWeight: 500 }}>Special Union Education Loan Schemes for Premier Institute Abroad Studies</div>
-                    <a href="#" style={{ color: '#d32f2f', fontWeight: 600, textDecoration: 'none', marginTop: 8 }}>More &gt;</a>
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', minWidth: 120 }}>
-                    <a href="#" style={{ color: '#d32f2f', fontWeight: 600, textDecoration: 'none', marginTop: 8, alignSelf: 'flex-end' }}>View All List</a>
+                <div className="dropdown-menu accounts-menu">
+                  <div className="dropdown-column">
+                    <a href="/home-loan" className="dropdown-button">Home Loan</a>
+                    <a href="/vehicle-loan" className="dropdown-button">Vehicle Loan</a>
+                    <a href="/personal-loan" className="dropdown-button">Personal Loan</a>
+                    <a href="/education-loan" className="dropdown-button">Education Loan</a>
+                    <a href="/gold-loan" className="dropdown-button">Gold Loan</a>
+                    <a href="/business-loan" className="dropdown-button">Business Loan</a>
+                    <button className="apply-now-button" onClick={() => alert('Apply Now')}>Apply Now</button>
                   </div>
                 </div>
               )}
             </li>
-            <li style={{ position: 'relative' }}>
+            <li className="nav-item" ref={cardsRef}>
               <button
-                style={{ background: '#1976d2', color: '#fff', fontWeight: 600, border: 'none', borderRadius: 18, padding: '6px 14px', fontSize: 15, cursor: 'pointer', minWidth: 120 }}
-                onMouseEnter={() => setShowCardsMenu(true)}
-                onMouseLeave={() => setTimeout(() => setShowCardsMenu(false), 300)}
-                onFocus={() => setShowCardsMenu(true)}
+                className="nav-button"
+                onClick={() => setShowCardsMenu(prev => !prev)}
               >
                 Cards
               </button>
               {showCardsMenu && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 56,
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    background: '#e3f2fd',
-                    borderRadius: 16,
-                    boxShadow: '0 2px 16px #bdbdbd',
-                    padding: '24px 32px',
-                    minWidth: 700,
-                    maxWidth: '90vw',
-                    zIndex: 10,
-                    display: 'flex',
-                    gap: '32px',
-                    overflowX: 'auto',
-                  }}
-                  onMouseEnter={() => setShowCardsMenu(true)}
-                  onMouseLeave={() => setShowCardsMenu(false)}
-                >
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 180 }}>
-                    <a href="#" style={{ color: '#1976d2', fontWeight: 600, textDecoration: 'none' }}>Debit Cards</a>
-                    <a href="#" style={{ color: '#1976d2', fontWeight: 600, textDecoration: 'none' }}>Credit Cards</a>
-                    <a href="#" style={{ color: '#1976d2', fontWeight: 600, textDecoration: 'none' }}>Gift Cards</a>
-                    <a href="#" style={{ color: '#1976d2', fontWeight: 600, textDecoration: 'none' }}>Rewards and offers</a>
-                    <button style={{ background: 'linear-gradient(90deg,#1976d2 60%,#d32f2f 100%)', color: '#fff', border: 'none', borderRadius: 24, padding: '8px 20px', fontWeight: 600, marginTop: 8, cursor: 'pointer' }}>Apply Now</button>
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 220 }}>
-                    <div style={{ background: '#fff', borderRadius: 8, padding: '12px 16px', fontWeight: 500, color: '#1976d2' }}>HNI Emperio Metal Debit Card</div>
-                    <div style={{ background: '#fff', borderRadius: 8, padding: '12px 16px', fontWeight: 500, color: '#1976d2' }}>RuPay Empower Her Debit Card</div>
-                    <div style={{ background: '#fff', borderRadius: 8, padding: '12px 16px', fontWeight: 500, color: '#1976d2' }}>Qsparc Debit Card (Rupay)</div>
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 220 }}>
-                    <div style={{ background: '#fff', borderRadius: 8, padding: '12px 16px', fontWeight: 500, color: '#1976d2' }}>Business Debit Card (Platinum)</div>
-                    <div style={{ background: '#fff', borderRadius: 8, padding: '12px 16px', fontWeight: 500, color: '#1976d2' }}>Classic Debit Card (Rupay / Visa)</div>
-                    <div style={{ background: '#fff', borderRadius: 8, padding: '12px 16px', fontWeight: 500, color: '#1976d2' }}>Platinum Debit Card (Rupay / Visa/Master)</div>
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', minWidth: 120 }}>
-                    <a href="#" style={{ color: '#d32f2f', fontWeight: 600, textDecoration: 'none', marginTop: 8, alignSelf: 'flex-end' }}>View All Products</a>
-                    <a href="#" style={{ color: '#d32f2f', fontWeight: 600, textDecoration: 'none', marginTop: 8, alignSelf: 'flex-end' }}>View All List</a>
+                <div className="dropdown-menu cards-menu">
+                  <div className="dropdown-column cards-column">
+                    <a href="/apply/card/hni" className="dropdown-button">HNI Emperio Metal Debit Card</a>
+                    <a href="/apply/card/business" className="dropdown-button">Business Debit Card (Platinum)</a>
+                    <a href="/apply/card/empower" className="dropdown-button">RuPay Empower Her Debit Card</a>
+                    <a href="/apply/card/classic" className="dropdown-button">Classic Debit Card (Rupay / Visa)</a>
+                    <a href="/apply/card/qsparc" className="dropdown-button">Qsparc Debit Card (Rupay)</a>
+                    <a href="/apply/card/platinum" className="dropdown-button">Platinum Debit Card (Rupay / Visa/Master)</a>
                   </div>
                 </div>
               )}
             </li>
-            {/* Removed duplicate Cards link */}
-            <li><a href="#" style={{ textDecoration: 'none', color: '#1976d2', fontWeight: 600, borderRadius: 18, padding: '6px 14px', fontSize: 15, minWidth: 120, background: '#fff' }}>Digital Banking</a></li>
-            <li><a href="#" style={{ textDecoration: 'none', color: '#1976d2', fontWeight: 600, borderRadius: 18, padding: '6px 14px', fontSize: 15, minWidth: 120, background: '#fff' }}>Invest & Insure</a></li>
+            <li className="nav-item" ref={digitalRef}>
+              <button
+                className="nav-button digital-banking-button"
+                onClick={() => setShowDigitalMenu(prev => !prev)}
+              >
+                Digital Banking
+              </button>
+              {showDigitalMenu && (
+                <div className="dropdown-menu digital-menu">
+                  <div className="dropdown-column">
+                    <a href="/digital/deposits" className="dropdown-button">Deposits</a>
+                    <a href="/digital/credit" className="dropdown-button">Credit</a>
+                    <a href="/digital/balance" className="dropdown-button">Check Bank Balance</a>
+                    <a href="/digital/transfer" className="dropdown-button">Bank To Bank Transfer</a>
+                    <a href="/digital/returns" className="dropdown-button">Returns</a>
+                  </div>
+                </div>
+              )}
+            </li>
           </ul>
         </nav>
+        {/* Login/Sign Up Buttons in Header */}
+        <div className="auth-buttons">
+          <a href="/login" className="login-button">Login</a>
+          <a href="/signup" className="signup-button">Sign Up</a>
+        </div>
       </header>
-      {/* Main Banner */}
-      <section style={{ background: 'linear-gradient(90deg, #ff9800 60%, #fff 100%)', padding: '40px 0', textAlign: 'center' }}>
-        <h2 style={{ fontSize: 36, fontWeight: 700, color: '#fff', marginBottom: 16 }}>Pradhan Mantri Jan-Dhan Yojana</h2>
-        <p style={{ fontSize: 22, color: '#fff', marginBottom: 8 }}>
-          ₹26,00,00,00,000 deposited into Jan-Dhan accounts of the poor
-        </p>
-        <p style={{ fontSize: 16, color: '#fff', marginBottom: 0 }}>
-          56+ crore accounts opened | 56% in the name of women | 2 out of every 3 accounts in rural/semi-urban areas
-        </p>
+      {/* Removed spacer so banner does not move when dropdowns open */}
+      
+      {/* Main Content */}
+      <main className="main-content">
+      {/* Main Banner as Ad Zone */}
+      <section className="main-banner">
+        <AdCarousel />
       </section>
       {/* Service Cards */}
-      <section style={{ display: 'flex', justifyContent: 'center', gap: '32px', marginTop: 40 }}>
-        <div style={{ background: '#fff', borderRadius: 16, boxShadow: '0 2px 8px #e3e3e3', padding: 24, width: 200, textAlign: 'center' }}>
-          <h3 style={{ color: '#1976d2', fontWeight: 700 }}>Accounts & Deposit</h3>
+      <section className="service-cards-section">
+        {/* Accounts & Deposit Card */}
+        <div className="service-card">
+          <span className="card-icon-container">
+            <span className="card-icon">🏦</span>
+          </span>
+          <h3 className="card-title">Accounts & Deposit</h3>
+          <p className="card-description">Savings, Current, FD, Salary Accounts</p>
+          <a href="/accounts/savings">
+            <button className="card-button">Open Account</button>
+          </a>
         </div>
-        <div style={{ background: '#fff', borderRadius: 16, boxShadow: '0 2px 8px #e3e3e3', padding: 24, width: 200, textAlign: 'center' }}>
-          <h3 style={{ color: '#1976d2', fontWeight: 700 }}>Retail Loan</h3>
+        {/* Loans Card */}
+        <div className="service-card">
+          <span className="card-icon-container">
+            <span className="card-icon">🏠</span>
+          </span>
+          <h3 className="card-title">Loans</h3>
+          <p className="card-description">Home, Vehicle, Personal, Education</p>
+          <a href="/home-loan">
+            <button className="card-button">Apply Now</button>
+          </a>
         </div>
-        <div style={{ background: '#fff', borderRadius: 16, boxShadow: '0 2px 8px #e3e3e3', padding: 24, width: 200, textAlign: 'center' }}>
-          <h3 style={{ color: '#1976d2', fontWeight: 700 }}>MSME Loan</h3>
+        {/* Cards Card */}
+        <div className="service-card">
+          <span className="card-icon-container">
+            <span className="card-icon">💳</span>
+          </span>
+          <h3 className="card-title">Cards</h3>
+          <p className="card-description">Debit, Credit, Business Cards</p>
+          <a href="/apply/card/classic">
+            <button className="card-button">Get Card</button>
+          </a>
         </div>
-        <div style={{ background: '#fff', borderRadius: 16, boxShadow: '0 2px 8px #e3e3e3', padding: 24, width: 200, textAlign: 'center' }}>
-          <h3 style={{ color: '#1976d2', fontWeight: 700 }}>Gold Loan</h3>
+        {/* Digital Banking Card */}
+        <div className="service-card">
+          <span className="card-icon-container">
+            <span className="card-icon">📱</span>
+          </span>
+          <h3 className="card-title">Digital Banking</h3>
+          <p className="card-description">Transfer, Balance, Deposits</p>
+          <a href="/digital/balance">
+            <button className="card-button">Access Now</button>
+          </a>
+        </div>
+        {/* Investment Card */}
+        <div className="service-card">
+          <span className="card-icon-container">
+            <span className="card-icon">📈</span>
+          </span>
+          <h3 className="card-title">Investment</h3>
+          <p className="card-description">Fixed Deposits, Mutual Funds</p>
+          <a href="/accounts/term-deposit">
+            <button className="card-button">Invest</button>
+          </a>
+        </div>
+        {/* Insurance Card */}
+        <div className="service-card">
+          <span className="card-icon-container">
+            <span className="card-icon">🛡️</span>
+          </span>
+          <h3 className="card-title">Insurance</h3>
+          <p className="card-description">Life, Health, Vehicle Insurance</p>
+          <a href="/insurance">
+            <button className="card-button">Protect</button>
+          </a>
         </div>
       </section>
-      {/* Login/Sign Up Buttons - Top Right */}
-      <div style={{ position: 'absolute', top: 16, right: 40, display: 'flex', gap: '10px', zIndex: 100, alignItems: 'center' }}>
-        <a href="/login" style={{ textDecoration: 'none' }}>
-          <button style={{ background: '#1976d2', color: '#fff', border: 'none', borderRadius: 18, padding: '6px 20px', fontWeight: 600, fontSize: 16, cursor: 'pointer', height: 40, display: 'flex', alignItems: 'center' }}>Login</button>
-        </a>
-        <a href="/signup" style={{ textDecoration: 'none' }}>
-          <button style={{ background: '#d32f2f', color: '#fff', border: 'none', borderRadius: 18, padding: '6px 20px', fontWeight: 600, fontSize: 16, cursor: 'pointer', height: 40, display: 'flex', alignItems: 'center' }}>Sign Up</button>
-        </a>
-      </div>
+      {/* EMI & Interest Rates */}
+      <section className="emi-section">
+        <div className="emi-container">
+          <div className="emi-left">
+            <h3 className="emi-title">EMI Calculator</h3>
+            <EMICalc />
+          </div>
+          <div className="emi-right">
+            <h3 className="emi-title">Interest Rates (Indicative)</h3>
+            <div className="rate-list">
+              <a href="/home-loan" className="rate-item">
+                <strong>Home Loan:</strong> 8.25% - 9.75% p.a.
+              </a>
+              <a href="/vehicle-loan" className="rate-item">
+                <strong>Vehicle Loan:</strong> 9.50% - 11.25% p.a.
+              </a>
+              <a href="/personal-loan" className="rate-item">
+                <strong>Personal Loan:</strong> 12.99% - 16.99% p.a.
+              </a>
+              <a href="/education-loan" className="rate-item">
+                <strong>Education Loan:</strong> 9.00% - 12.50% p.a.
+              </a>
+              <a href="/gold-loan" className="rate-item">
+                <strong>Gold Loan:</strong> 10.50% - 12.50% p.a.
+              </a>
+              <a href="/accounts/term-deposit" className="rate-item">
+                <strong>Term Deposit:</strong> 6.50% - 7.20% p.a.
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      </main>
     </div>
-  )
+  );
 }
 
-export default App
+// Memoize the App component to prevent unnecessary re-renders
+export default memo(App);
