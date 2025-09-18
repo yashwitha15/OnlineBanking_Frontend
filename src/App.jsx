@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, memo, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import EMICalc from './EMICalc.jsx';
 import AdCarousel from './AdCarousel.jsx';
 import viteLogo from '/vite.svg';
@@ -73,13 +74,13 @@ function App() {
               {showAccountsMenu && (
                 <div className="dropdown-menu accounts-menu">
                   <div className="dropdown-column">
-                    <a href="/accounts/savings" className="dropdown-button">Saving Account</a>
-                    <a href="/accounts/current" className="dropdown-button">Current Account</a>
-                    <a href="/accounts/term-deposit" className="dropdown-button">Term Deposit (FD/RD)</a>
-                    <a href="/accounts/salary" className="dropdown-button">Salary Account</a>
-                    <a href="/accounts/locker" className="dropdown-button">Locker Service</a>
-                    <a href="/accounts/positive-pay" className="dropdown-button">Positive Pay System</a>
-                    <a href="/accounts/apply" className="apply-now-button">Apply Now</a>
+                    <Link to="/accounts/savings" className="dropdown-button">Saving Account</Link>
+                    <Link to="/accounts/current" className="dropdown-button">Current Account</Link>
+                    <Link to="/accounts/term-deposit" className="dropdown-button">Term Deposit (FD/RD)</Link>
+                    <Link to="/accounts/salary" className="dropdown-button">Salary Account</Link>
+                    <Link to="/accounts/locker" className="dropdown-button">Locker Service</Link>
+                    <Link to="/accounts/positive-pay" className="dropdown-button">Positive Pay System</Link>
+                    <Link to="/accounts/apply" className="apply-now-button">Apply Now</Link>
                   </div>
                 </div>
               )}
@@ -94,12 +95,12 @@ function App() {
               {showLoanMenu && (
                 <div className="dropdown-menu accounts-menu">
                   <div className="dropdown-column">
-                    <a href="/home-loan" className="dropdown-button">Home Loan</a>
-                    <a href="/vehicle-loan" className="dropdown-button">Vehicle Loan</a>
-                    <a href="/personal-loan" className="dropdown-button">Personal Loan</a>
-                    <a href="/education-loan" className="dropdown-button">Education Loan</a>
-                    <a href="/gold-loan" className="dropdown-button">Gold Loan</a>
-                    <a href="/business-loan" className="dropdown-button">Business Loan</a>
+                    <Link to="/home-loan" className="dropdown-button">Home Loan</Link>
+                    <Link to="/vehicle-loan" className="dropdown-button">Vehicle Loan</Link>
+                    <Link to="/personal-loan" className="dropdown-button">Personal Loan</Link>
+                    <Link to="/education-loan" className="dropdown-button">Education Loan</Link>
+                    <Link to="/gold-loan" className="dropdown-button">Gold Loan</Link>
+                    <Link to="/business-loan" className="dropdown-button">Business Loan</Link>
                     <button className="apply-now-button" onClick={() => alert('Apply Now')}>Apply Now</button>
                   </div>
                 </div>
@@ -115,12 +116,12 @@ function App() {
               {showCardsMenu && (
                 <div className="dropdown-menu cards-menu">
                   <div className="dropdown-column cards-column">
-                    <a href="/apply/card/hni" className="dropdown-button">HNI Emperio Metal Debit Card</a>
-                    <a href="/apply/card/business" className="dropdown-button">Business Debit Card (Platinum)</a>
-                    <a href="/apply/card/empower" className="dropdown-button">RuPay Empower Her Debit Card</a>
-                    <a href="/apply/card/classic" className="dropdown-button">Classic Debit Card (Rupay / Visa)</a>
-                    <a href="/apply/card/qsparc" className="dropdown-button">Qsparc Debit Card (Rupay)</a>
-                    <a href="/apply/card/platinum" className="dropdown-button">Platinum Debit Card (Rupay / Visa/Master)</a>
+                    <Link to="/apply/card/hni" className="dropdown-button">HNI Emperio Metal Debit Card</Link>
+                    <Link to="/apply/card/business" className="dropdown-button">Business Debit Card (Platinum)</Link>
+                    <Link to="/apply/card/empower" className="dropdown-button">RuPay Empower Her Debit Card</Link>
+                    <Link to="/apply/card/classic" className="dropdown-button">Classic Debit Card (Rupay / Visa)</Link>
+                    <Link to="/apply/card/qsparc" className="dropdown-button">Qsparc Debit Card (Rupay)</Link>
+                    <Link to="/apply/card/platinum" className="dropdown-button">Platinum Debit Card (Rupay / Visa/Master)</Link>
                   </div>
                 </div>
               )}
@@ -135,11 +136,11 @@ function App() {
               {showDigitalMenu && (
                 <div className="dropdown-menu digital-menu">
                   <div className="dropdown-column">
-                    <a href="/digital/deposits" className="dropdown-button">Deposits</a>
-                    <a href="/digital/credit" className="dropdown-button">Credit</a>
-                    <a href="/digital/balance" className="dropdown-button">Check Bank Balance</a>
-                    <a href="/digital/transfer" className="dropdown-button">Bank To Bank Transfer</a>
-                    <a href="/digital/returns" className="dropdown-button">Returns</a>
+                    <Link to="/digital/deposits" className="dropdown-button">Deposits</Link>
+                    <Link to="/digital/credit" className="dropdown-button">Credit</Link>
+                    <Link to="/digital/balance" className="dropdown-button">Check Bank Balance</Link>
+                    <Link to="/digital/transfer" className="dropdown-button">Bank To Bank Transfer</Link>
+                    <Link to="/digital/returns" className="dropdown-button">Returns</Link>
                   </div>
                 </div>
               )}
@@ -148,8 +149,8 @@ function App() {
         </nav>
         {/* Login/Sign Up Buttons in Header */}
         <div className="auth-buttons">
-          <a href="/login" className="login-button">Login</a>
-          <a href="/signup" className="signup-button">Sign Up</a>
+          <Link to="/login" className="login-button">Login</Link>
+          <Link to="/signup" className="signup-button">Sign Up</Link>
         </div>
       </header>
       {/* Removed spacer so banner does not move when dropdowns open */}
@@ -169,9 +170,9 @@ function App() {
           </span>
           <h3 className="card-title">Accounts & Deposit</h3>
           <p className="card-description">Savings, Current, FD, Salary Accounts</p>
-          <a href="/accounts/savings">
+          <Link to="/accounts/savings">
             <button className="card-button">Open Account</button>
-          </a>
+          </Link>
         </div>
         {/* Loans Card */}
         <div className="service-card">
@@ -180,9 +181,9 @@ function App() {
           </span>
           <h3 className="card-title">Loans</h3>
           <p className="card-description">Home, Vehicle, Personal, Education</p>
-          <a href="/home-loan">
+          <Link to="/home-loan">
             <button className="card-button">Apply Now</button>
-          </a>
+          </Link>
         </div>
         {/* Cards Card */}
         <div className="service-card">
@@ -191,9 +192,9 @@ function App() {
           </span>
           <h3 className="card-title">Cards</h3>
           <p className="card-description">Debit, Credit, Business Cards</p>
-          <a href="/apply/card/classic">
+          <Link to="/apply/card/classic">
             <button className="card-button">Get Card</button>
-          </a>
+          </Link>
         </div>
         {/* Digital Banking Card */}
         <div className="service-card">
@@ -202,9 +203,9 @@ function App() {
           </span>
           <h3 className="card-title">Digital Banking</h3>
           <p className="card-description">Transfer, Balance, Deposits</p>
-          <a href="/digital/balance">
+          <Link to="/digital/balance">
             <button className="card-button">Access Now</button>
-          </a>
+          </Link>
         </div>
         {/* Investment Card */}
         <div className="service-card">
@@ -213,9 +214,9 @@ function App() {
           </span>
           <h3 className="card-title">Investment</h3>
           <p className="card-description">Fixed Deposits, Mutual Funds</p>
-          <a href="/accounts/term-deposit">
+          <Link to="/accounts/term-deposit">
             <button className="card-button">Invest</button>
-          </a>
+          </Link>
         </div>
         {/* Insurance Card */}
         <div className="service-card">
@@ -224,9 +225,9 @@ function App() {
           </span>
           <h3 className="card-title">Insurance</h3>
           <p className="card-description">Life, Health, Vehicle Insurance</p>
-          <a href="/insurance">
+          <Link to="/insurance">
             <button className="card-button">Protect</button>
-          </a>
+          </Link>
         </div>
       </section>
       {/* EMI & Interest Rates */}
