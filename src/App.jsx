@@ -10,19 +10,20 @@ function App() {
   const [showLoanMenu, setShowLoanMenu] = useState(false);
   const [showCardsMenu, setShowCardsMenu] = useState(false);
   const [showDigitalMenu, setShowDigitalMenu] = useState(false);
+
   const accountsRef = useRef(null);
   const loanRef = useRef(null);
   const cardsRef = useRef(null);
   const digitalRef = useRef(null);
 
-  // Optimized outside click handler with useCallback
+  // Optimized outside click handler
   const handleOutsideClick = useCallback((event, ref, setter) => {
     if (ref.current && !ref.current.contains(event.target)) {
       setter(false);
     }
   }, []);
 
-  // Close Accounts menu on outside click
+  // Accounts menu close
   useEffect(() => {
     if (!showAccountsMenu) return;
     const handler = (event) => handleOutsideClick(event, accountsRef, setShowAccountsMenu);
@@ -30,15 +31,7 @@ function App() {
     return () => document.removeEventListener('mousedown', handler);
   }, [showAccountsMenu, handleOutsideClick]);
 
-  // Close Digital menu on outside click
-  useEffect(() => {
-    if (!showDigitalMenu) return;
-    const handler = (event) => handleOutsideClick(event, digitalRef, setShowDigitalMenu);
-    document.addEventListener('mousedown', handler);
-    return () => document.removeEventListener('mousedown', handler);
-  }, [showDigitalMenu, handleOutsideClick]);
-
-  // Close Loan menu on outside click
+  // Loan menu close
   useEffect(() => {
     if (!showLoanMenu) return;
     const handler = (event) => handleOutsideClick(event, loanRef, setShowLoanMenu);
@@ -46,13 +39,21 @@ function App() {
     return () => document.removeEventListener('mousedown', handler);
   }, [showLoanMenu, handleOutsideClick]);
 
-  // Close Cards menu on outside click
+  // Cards menu close
   useEffect(() => {
     if (!showCardsMenu) return;
     const handler = (event) => handleOutsideClick(event, cardsRef, setShowCardsMenu);
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
   }, [showCardsMenu, handleOutsideClick]);
+
+  // Digital menu close
+  useEffect(() => {
+    if (!showDigitalMenu) return;
+    const handler = (event) => handleOutsideClick(event, digitalRef, setShowDigitalMenu);
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, [showDigitalMenu, handleOutsideClick]);
 
   return (
     <div className="app-container">
@@ -62,8 +63,10 @@ function App() {
           <img src={viteLogo} alt="YSK Bank Logo" className="logo-img" />
           <span className="logo-text">YSK BANK</span>
         </div>
+
         <nav className="main-nav">
           <ul className="nav-list">
+            {/* Accounts */}
             <li className="nav-item" ref={accountsRef}>
               <button
                 className="nav-button"
@@ -85,6 +88,8 @@ function App() {
                 </div>
               )}
             </li>
+
+            {/* Loans */}
             <li className="nav-item" ref={loanRef}>
               <button
                 className="nav-button"
@@ -106,6 +111,8 @@ function App() {
                 </div>
               )}
             </li>
+
+            {/* Cards */}
             <li className="nav-item" ref={cardsRef}>
               <button
                 className="nav-button"
@@ -126,6 +133,8 @@ function App() {
                 </div>
               )}
             </li>
+
+            {/* Digital Banking */}
             <li className="nav-item" ref={digitalRef}>
               <button
                 className="nav-button digital-banking-button"
@@ -147,125 +156,89 @@ function App() {
             </li>
           </ul>
         </nav>
-        {/* Login/Sign Up Buttons in Header */}
+
+        {/* Auth buttons */}
         <div className="auth-buttons">
           <Link to="/login" className="login-button">Login</Link>
           <Link to="/signup" className="signup-button">Sign Up</Link>
         </div>
       </header>
-      {/* Removed spacer so banner does not move when dropdowns open */}
-      
+
       {/* Main Content */}
       <main className="main-content">
-      {/* Main Banner as Ad Zone */}
-      <section className="main-banner">
-        <AdCarousel />
-      </section>
-      {/* Service Cards */}
-      <section className="service-cards-section">
-        {/* Accounts & Deposit Card */}
-        <div className="service-card">
-          <span className="card-icon-container">
+        {/* Banner */}
+        <section className="main-banner">
+          <AdCarousel />
+        </section>
+
+        {/* Service Cards */}
+        <section className="service-cards-section">
+          <div className="service-card">
             <span className="card-icon">🏦</span>
-          </span>
-          <h3 className="card-title">Accounts & Deposit</h3>
-          <p className="card-description">Savings, Current, FD, Salary Accounts</p>
-          <Link to="/accounts/savings">
-            <button className="card-button">Open Account</button>
-          </Link>
-        </div>
-        {/* Loans Card */}
-        <div className="service-card">
-          <span className="card-icon-container">
-            <span className="card-icon">🏠</span>
-          </span>
-          <h3 className="card-title">Loans</h3>
-          <p className="card-description">Home, Vehicle, Personal, Education</p>
-          <Link to="/home-loan">
-            <button className="card-button">Apply Now</button>
-          </Link>
-        </div>
-        {/* Cards Card */}
-        <div className="service-card">
-          <span className="card-icon-container">
-            <span className="card-icon">💳</span>
-          </span>
-          <h3 className="card-title">Cards</h3>
-          <p className="card-description">Debit, Credit, Business Cards</p>
-          <Link to="/apply/card/classic">
-            <button className="card-button">Get Card</button>
-          </Link>
-        </div>
-        {/* Digital Banking Card */}
-        <div className="service-card">
-          <span className="card-icon-container">
-            <span className="card-icon">📱</span>
-          </span>
-          <h3 className="card-title">Digital Banking</h3>
-          <p className="card-description">Transfer, Balance, Deposits</p>
-          <Link to="/digital/balance">
-            <button className="card-button">Access Now</button>
-          </Link>
-        </div>
-        {/* Investment Card */}
-        <div className="service-card">
-          <span className="card-icon-container">
-            <span className="card-icon">📈</span>
-          </span>
-          <h3 className="card-title">Investment</h3>
-          <p className="card-description">Fixed Deposits, Mutual Funds</p>
-          <Link to="/accounts/term-deposit">
-            <button className="card-button">Invest</button>
-          </Link>
-        </div>
-        {/* Insurance Card */}
-        <div className="service-card">
-          <span className="card-icon-container">
-            <span className="card-icon">🛡️</span>
-          </span>
-          <h3 className="card-title">Insurance</h3>
-          <p className="card-description">Life, Health, Vehicle Insurance</p>
-          <Link to="/insurance">
-            <button className="card-button">Protect</button>
-          </Link>
-        </div>
-      </section>
-      {/* EMI & Interest Rates */}
-      <section className="emi-section">
-        <div className="emi-container">
-          <div className="emi-left">
-            <h3 className="emi-title">EMI Calculator</h3>
-            <EMICalc />
+            <h3>Accounts & Deposit</h3>
+            <p>Savings, Current, FD, Salary Accounts</p>
+            <Link to="/accounts/savings"><button>Open Account</button></Link>
           </div>
-          <div className="emi-right">
-            <h3 className="emi-title">Interest Rates (Indicative)</h3>
-            <div className="rate-list">
-              <a href="/home-loan" className="rate-item">
-                <strong>Home Loan:</strong> 8.25% - 9.75% p.a.
-              </a>
-              <a href="/vehicle-loan" className="rate-item">
-                <strong>Vehicle Loan:</strong> 9.50% - 11.25% p.a.
-              </a>
-              <a href="/personal-loan" className="rate-item">
-                <strong>Personal Loan:</strong> 12.99% - 16.99% p.a.
-              </a>
-              <a href="/education-loan" className="rate-item">
-                <strong>Education Loan:</strong> 9.00% - 12.50% p.a.
-              </a>
-              <a href="/gold-loan" className="rate-item">
-                <strong>Gold Loan:</strong> 10.50% - 12.50% p.a.
-              </a>
-              <a href="/accounts/term-deposit" className="rate-item">
-                <strong>Term Deposit:</strong> 6.50% - 7.20% p.a.
-              </a>
+
+          <div className="service-card">
+            <span className="card-icon">🏠</span>
+            <h3>Loans</h3>
+            <p>Home, Vehicle, Personal, Education</p>
+            <Link to="/home-loan"><button>Apply Now</button></Link>
+          </div>
+
+          <div className="service-card">
+            <span className="card-icon">💳</span>
+            <h3>Cards</h3>
+            <p>Debit, Credit, Business Cards</p>
+            <Link to="/apply/card/classic"><button>Get Card</button></Link>
+          </div>
+
+          <div className="service-card">
+            <span className="card-icon">📱</span>
+            <h3>Digital Banking</h3>
+            <p>Transfer, Balance, Deposits</p>
+            <Link to="/digital/balance"><button>Access Now</button></Link>
+          </div>
+
+          <div className="service-card">
+            <span className="card-icon">📈</span>
+            <h3>Investment</h3>
+            <p>Fixed Deposits, Mutual Funds</p>
+            <Link to="/accounts/term-deposit"><button>Invest</button></Link>
+          </div>
+
+          <div className="service-card">
+            <span className="card-icon">🛡️</span>
+            <h3>Insurance</h3>
+            <p>Life, Health, Vehicle Insurance</p>
+            <Link to="/insurance"><button>Protect</button></Link>
+          </div>
+        </section>
+
+        {/* EMI Calculator */}
+        <section className="emi-section">
+          <div className="emi-container">
+            <div className="emi-left">
+              <h3>EMI Calculator</h3>
+              <EMICalc />
+            </div>
+            <div className="emi-right">
+              <h3>Interest Rates (Indicative)</h3>
+              <div className="rate-list">
+                <Link to="/home-loan" className="rate-item"><strong>Home Loan:</strong> 8.25% - 9.75% p.a.</Link>
+                <Link to="/vehicle-loan" className="rate-item"><strong>Vehicle Loan:</strong> 9.50% - 11.25% p.a.</Link>
+                <Link to="/personal-loan" className="rate-item"><strong>Personal Loan:</strong> 12.99% - 16.99% p.a.</Link>
+                <Link to="/education-loan" className="rate-item"><strong>Education Loan:</strong> 9.00% - 12.50% p.a.</Link>
+                <Link to="/gold-loan" className="rate-item"><strong>Gold Loan:</strong> 10.50% - 12.50% p.a.</Link>
+                <Link to="/accounts/term-deposit" className="rate-item"><strong>Term Deposit:</strong> 6.50% - 7.20% p.a.</Link>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
       </main>
     </div>
   );
 }
 
-// Memoize the App component to prevent unnecessary re-renders
 export default memo(App);

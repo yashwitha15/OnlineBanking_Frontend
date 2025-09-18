@@ -49,7 +49,7 @@ const LoadingSpinner = () => (
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/OnlineBankingSystem">
       <Suspense fallback={<LoadingSpinner />}>
         <Routes>
           <Route path="/" element={<App />} />
