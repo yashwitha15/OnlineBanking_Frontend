@@ -6,6 +6,7 @@ export default function Login() {
   const [form, setForm] = useState({ customerId: '', password: '' });
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
   function validate(values) {
     const next = {};
@@ -27,12 +28,39 @@ export default function Login() {
       setErrors(nextErrors);
       return;
     }
+    
     setSubmitting(true);
-    // Simulate auth request
-    setTimeout(() => {
+    setError('');
+    
+    try {
+      // Check localStorage for user data
+      const userData = localStorage.getItem('ysk_bank_user');
+      
+      if (!userData) {
+        throw new Error('No account found. Please sign up first.');
+      }
+      
+      const user = JSON.parse(userData);
+      
+      // Simple validation - in real app, you'd check against backend
+      if (user.email === form.customerId && user.password === form.password) {
+        // Simulate delay
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        
+        // Store login session
+        localStorage.setItem('ysk_bank_session', 'logged_in');
+        
+        console.log("Logged in:", user);
+        navigate('/'); // redirect after login
+      } else {
+        throw new Error('Invalid credentials');
+      }
+      
+    } catch (err) {
+      setError(err.message);
+    } finally {
       setSubmitting(false);
-      navigate('/');
-    }, 600);
+    }
   }
 
   return (
@@ -42,6 +70,8 @@ export default function Login() {
           <div className="auth-logo" aria-hidden>🏦</div>
           <div id="loginTitle" className="auth-title">Log in to your account</div>
         </div>
+        
+        {error && <div className="auth-error" role="alert">{error}</div>}
         <form className="auth-form" onSubmit={handleSubmit} noValidate>
           <div className={errors.customerId ? 'has-error' : ''}>
             <label className="auth-label" htmlFor="customerId">Customer ID / Account Number</label>

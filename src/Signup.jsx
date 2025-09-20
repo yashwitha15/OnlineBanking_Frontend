@@ -8,6 +8,9 @@ export default function Signup() {
   });
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
 
   function validate(values) {
     const next = {};
@@ -26,20 +29,51 @@ export default function Signup() {
     if (errors[id]) setErrors(prev => ({ ...prev, [id]: undefined }));
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const nextErrors = validate(form);
     if (Object.keys(nextErrors).length) {
       setErrors(nextErrors);
       return;
     }
-    setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
-      navigate('/');
-    }, 800);
-  }
+    
+    setLoading(true);
+    setError('');
+    
+    try {
+      // Simulate API call for demo purposes
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      
+      // Store user data in localStorage for demo
+      const userData = {
+        ...form,
+        id: Date.now(),
+        createdAt: new Date().toISOString()
+      };
+      
+      // Save to localStorage
+      localStorage.setItem('ysk_bank_user', JSON.stringify(userData));
 
+      setSuccess("Account created successfully! Redirecting to login...");
+      setForm({
+        fullName: "",
+        email: "",
+        phone: "",
+        aadhaar: "",
+        pan: "",
+        password: "",
+      });
+      
+      // Navigate to login after successful signup
+      setTimeout(() => {
+        navigate('/login');
+      }, 2000);
+    } catch (err) {
+      setError('Something went wrong. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <div className="auth-page">
       <div className="auth-card" role="form" aria-labelledby="signupTitle">
@@ -47,6 +81,10 @@ export default function Signup() {
           <div className="auth-logo" aria-hidden>🏦</div>
           <div id="signupTitle" className="auth-title">Create your account</div>
         </div>
+        
+        {error && <div className="auth-error" role="alert">{error}</div>}
+        {success && <div className="auth-success" role="alert">{success}</div>}
+        
         <form className="auth-form" onSubmit={handleSubmit} noValidate>
           <div className={errors.fullName ? 'has-error' : ''}>
             <label className="auth-label" htmlFor="fullName">Full Name</label>
@@ -82,8 +120,8 @@ export default function Signup() {
             <Link className="auth-link auth-small" to="#">Terms & Conditions</Link>
             <Link className="auth-link auth-small" to="#">Privacy Policy</Link>
           </div>
-          <button type="submit" className="auth-submit" disabled={submitting}>
-            {submitting ? 'Creating…' : 'Create Account'}
+          <button type="submit" className="auth-submit" disabled={loading}>
+            {loading ? 'Creating…' : 'Create Account'}
           </button>
         </form>
         <div className="auth-footer auth-small">
